@@ -19,7 +19,7 @@ jobs:
     container:
       image: semgrep/semgrep
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run Semgrep
         run: semgrep scan --config p/default --config p/javascript --config p/nodejs --config p/owasp-top-ten --sarif --output semgrep.sarif .
       - name: Upload SARIF to GitHub Security
