@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  backend:
+    name: Backend checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Syntax check
+        run: |
+          node --check src/index.js
+          node --check src/routes/authRoutes.js
+          node --check src/routes/bookRoutes.js
+          node --check src/models/User.js
+          node --check src/models/Book.js
+      - name: npm audit (prod deps)
+        run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true
